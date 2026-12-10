@@ -1,13 +1,11 @@
 <?php
 
-use App\Http\Controllers\Panel\BudidayaController;
-use App\Http\Controllers\Panel\LaporanController;
-use App\Http\Controllers\Panel\PanenController;
-use Illuminate\Support\Facades\Route;
-
-/* ANGGOTA 3 — Data Budidaya/Bibit, Data Panen, Laporan & Riwayat (pendapatan) */
-Route::prefix('panel')->name('panel.')->middleware(['auth', 'role:pengelola,admin'])->group(function () {
-    Route::resource('budidaya', BudidayaController::class)->parameters(['budidaya' => 'budidaya']);
-    Route::resource('panen', PanenController::class)->except('show')->parameters(['panen' => 'panen']);
-    Route::get('/laporan', [LaporanController::class, 'index'])->name('laporan.index');
-});
+/*
+| Route WEB Lara's Melon Hidroponik.
+| Setiap anggota menaruh route fiturnya di file sendiri di folder routes/web/
+| (01-manajemen-user.php, 02-monitoring-dashboard.php, dst.), jadi tidak ada bentrok (conflict) saat merge.
+| File ini cukup memuat semua file tersebut secara berurutan.
+*/
+foreach (glob(__DIR__.'/web/*.php') as $file) {
+    require $file;
+}
