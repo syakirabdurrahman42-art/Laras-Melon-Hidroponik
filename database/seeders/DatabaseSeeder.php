@@ -11,6 +11,7 @@ class DatabaseSeeder extends Seeder
         $this->call([
             AkunSeeder::class,
             PengaturanSeeder::class,
+            KontenPublikSeeder::class,
             DataContohSeeder::class,
         ]);
     }
