@@ -49,7 +49,7 @@
             <div class="actions">
                 <form method="POST" action="{{ route('panel.jadwal.toggle', $j) }}">@csrf @method('PATCH')<button class="btn btn-sm btn-light">{{ $j->selesai ? 'Batal selesai' : '✓ Selesai' }}</button></form>
                 <a class="btn btn-sm btn-light" href="{{ route('panel.jadwal.edit', $j) }}">Ubah</a>
-                <form method="POST" action="{{ route('panel.jadwal.destroy', $j) }}" data-confirm="Hapus jadwal ini?">@csrf @method('DELETE')<button class="btn btn-sm btn-danger">Hapus</button></form>
+                <x-tombol-hapus :action="route('panel.jadwal.destroy', $j)" pesan="Hapus jadwal ini?" />
             </div>
         </div>
     @empty

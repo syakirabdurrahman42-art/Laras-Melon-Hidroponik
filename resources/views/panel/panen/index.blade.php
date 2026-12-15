@@ -25,7 +25,7 @@
         <small class="muted">{{ $p->budidaya?->label() }}{{ $p->keterangan ? ' · '.$p->keterangan : '' }}</small>
         <div class="actions">
             <a class="btn btn-sm btn-light" href="{{ route('panel.panen.edit', $p) }}">Ubah</a>
-            <form method="POST" action="{{ route('panel.panen.destroy', $p) }}" data-confirm="Hapus data panen ini?">@csrf @method('DELETE')<button class="btn btn-sm btn-danger">Hapus</button></form>
+            <x-tombol-hapus :action="route('panel.panen.destroy', $p)" pesan="Hapus data panen ini?" />
         </div>
     </article>
 @empty

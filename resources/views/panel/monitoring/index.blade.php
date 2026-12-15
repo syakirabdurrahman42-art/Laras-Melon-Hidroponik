@@ -25,7 +25,7 @@
         <small class="muted">{{ $m->budidaya?->label() ?? 'Tanpa budidaya' }}{{ $m->catatan ? ' · '.$m->catatan : '' }}</small>
         <div class="actions">
             <a class="btn btn-sm btn-light" href="{{ route('panel.monitoring.edit', $m) }}">Ubah</a>
-            <form method="POST" action="{{ route('panel.monitoring.destroy', $m) }}" data-confirm="Hapus data monitoring ini?">@csrf @method('DELETE')<button class="btn btn-sm btn-danger">Hapus</button></form>
+            <x-tombol-hapus :action="route('panel.monitoring.destroy', $m)" pesan="Hapus data monitoring ini?" />
         </div>
     </article>
 @empty

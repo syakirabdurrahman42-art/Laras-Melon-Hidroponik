@@ -39,12 +39,5 @@
         </div>
     </footer>
 
-    <script>
-        document.documentElement.classList.add('js');
-        const pengamat = new IntersectionObserver(list => list.forEach(e => {
-            if (e.isIntersecting) { e.target.classList.add('tampil'); pengamat.unobserve(e.target); }
-        }), { threshold: .12 });
-        document.querySelectorAll('.muncul').forEach(el => pengamat.observe(el));
-    </script>
 </body>
 </html>

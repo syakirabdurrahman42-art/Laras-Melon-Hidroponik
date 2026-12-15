@@ -47,6 +47,5 @@
         @if (Route::has('panel.panen.index'))<a href="{{ route('panel.panen.index') }}" @if(request()->routeIs('panel.panen.*')) aria-current="page" @endif><span aria-hidden="true">🍈</span>Panen</a>@endif
         @if (Route::has('panel.jadwal.index'))<a href="{{ route('panel.jadwal.index') }}" @if(request()->routeIs('panel.jadwal.*')) aria-current="page" @endif><span aria-hidden="true">📅</span>Jadwal</a>@endif
     </nav>
-    <script src="{{ asset('js/app.js') }}" defer></script>
 </body>
 </html>

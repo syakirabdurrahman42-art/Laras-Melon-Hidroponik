@@ -11,11 +11,12 @@
     <button class="btn btn-block">Tampilkan</button>
     <div class="grid-2">
         <button class="btn btn-light" name="unduh" value="excel">⬇ Unduh Excel (CSV)</button>
-        <button class="btn btn-light" name="unduh" value="pdf">🖨 Cetak / Simpan PDF</button>
+        <button class="btn btn-light" name="unduh" value="pdf">🖨 Tampilan Cetak</button>
     </div>
 </form>
 
-<section class="card print-area" @if ($cetak) data-autoprint @endif>
+<section class="card print-area">
+    @if ($cetak)<p class="no-print notice">Tekan <strong>Ctrl + P</strong> untuk mencetak atau menyimpan sebagai PDF.</p>@endif
     <h2>Laporan {{ $daftarKategori[$kategori] }}</h2>
     <p class="muted small">Lara's Melon Hidroponik · {{ $dari->format('d-m-Y') }} s.d. {{ $sampai->format('d-m-Y') }}</p>
     @if (empty($baris))
