@@ -14,7 +14,7 @@ class AkunSeeder extends Seeder
         // akun berikutnya didaftarkan Admin melalui menu Kelola Akun.
         User::updateOrCreate(['username' => 'admin'], [
             'name' => 'Administrator',
-            'email' => 'admin@larasmelon.test',
+            'email' => 'admin@gmail.com',
             'password' => Hash::make('Admin12345!'),
             'role' => 'admin',
             'is_active' => true,
@@ -22,7 +22,7 @@ class AkunSeeder extends Seeder
 
         User::updateOrCreate(['username' => 'pengelola'], [
             'name' => 'Bapak Sugeng Prayitno',
-            'email' => 'pengelola@larasmelon.test',
+            'email' => 'sugengprayitno123@gmail.com',
             'password' => Hash::make('Pengelola123!'),
             'role' => 'pengelola',
             'is_active' => true,
