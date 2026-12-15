@@ -22,7 +22,7 @@ class AkunSeeder extends Seeder
 
         User::updateOrCreate(['username' => 'pengelola'], [
             'name' => 'Bapak Sugeng Prayitno',
-            'email' => 'pengelola@larasmelon.test',
+            'email' => 'sugengprayitno123@gmail.com',
             'password' => Hash::make('Pengelola123!'),
             'role' => 'pengelola',
             'is_active' => true,
