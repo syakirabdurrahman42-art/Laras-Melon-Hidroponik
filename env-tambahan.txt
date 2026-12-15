@@ -1,0 +1,11 @@
+# Ganti/isi baris berikut di file .env
+APP_NAME="Lara's Melon Hidroponik"
+APP_LOCALE=id
+APP_FALLBACK_LOCALE=id
+APP_TIMEZONE=Asia/Jakarta
+DB_CONNECTION=mysql
+DB_HOST=127.0.0.1
+DB_PORT=3306
+DB_DATABASE=laras_melon
+DB_USERNAME=root
+DB_PASSWORD=

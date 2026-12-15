@@ -1,58 +1,82 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# Tubes Website Lara's Melon Hidroponik (Laravel)
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+Sistem informasi monitoring dan pengelolaan budidaya melon hidroponik, mengikuti laporan Tugas Besar APSI Kelompok F
+dan pola Modul Praktikum Laravel (Laravel 13, PHP ≥ 8.3, MySQL, Blade, Git milestone).
 
-## About Laravel
+Hak akses:
+- **Masyarakat** (tanpa login): Dashboard Publik, Tentang Kami (profil, visi, misi), Hubungi Pemilik.
+- **Pengelola/Pemilik & Admin**: Dashboard Pengelola, Data Budidaya, Monitoring pH & PPM/TDS, Data Panen,
+  Kalender Penjadwalan, Notifikasi Peringatan, Laporan & Riwayat, Pesan Masuk.
+- **Admin saja**: Kelola Akun (termasuk mendaftarkan akun Pengelola/Pemilik), Settings, Konten Halaman Publik.
+- Tidak ada halaman registrasi. Akun Pengelola dibuatkan oleh Admin.
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
-
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
-
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
-
-## Learning Laravel
-
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
-
-In addition, [Laracasts](https://laracasts.com) contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
-
-You can also watch bite-sized lessons with real-world projects on [Laravel Learn](https://laravel.com/learn), where you will be guided through building a Laravel application from scratch while learning PHP fundamentals.
-
-## Agentic Development
-
-Laravel's predictable structure and conventions make it ideal for AI coding agents like Claude Code, Cursor, and GitHub Copilot. Install [Laravel Boost](https://laravel.com/docs/ai) to supercharge your AI workflow:
+## Cara memasang (setelah clone repositori)
 
 ```bash
-composer require laravel/boost --dev
-
-php artisan boost:install
+git clone https://github.com/<akun-ketua>/Tubes-Website-Laras-Melon-Hidroponik.git
+cd Tubes-Website-Laras-Melon-Hidroponik
+composer install
+copy .env.example .env
+php artisan key:generate
+mysql -u root -e "CREATE DATABASE laras_melon CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;"
 ```
 
-Boost provides your agent 15+ tools and skills that help agents build Laravel applications while following best practices.
+(Database juga bisa dibuat lewat phpMyAdmin XAMPP: http://localhost/phpmyadmin → New → `laras_melon`.)
 
-## Contributing
+Ubah `.env` (lihat juga `env-tambahan.txt`):
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+```
+APP_NAME="Lara's Melon Hidroponik"
+APP_LOCALE=id
+APP_TIMEZONE=Asia/Jakarta
+DB_CONNECTION=mysql
+DB_HOST=127.0.0.1
+DB_PORT=3306
+DB_DATABASE=laras_melon
+DB_USERNAME=root
+DB_PASSWORD=
+```
 
-## Code of Conduct
+Buka juga `config/app.php`. Jika baris `'timezone'` masih bernilai `'UTC'`, ubah menjadi `'Asia/Jakarta'`.
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+Lalu jalankan:
 
-## Security Vulnerabilities
+```bash
+php artisan config:clear
+php artisan migrate:fresh --seed
+php artisan storage:link
+php artisan serve
+```
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+Buka http://127.0.0.1:8000 (di HP: gunakan mode tampilan HP di DevTools, atau akses IP laptop dari HP satu Wi-Fi
+dengan `php artisan serve --host=0.0.0.0`).
 
-## License
+## Akun uji (hanya untuk lokal)
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+| Peran | Username | Kata sandi |
+|---|---|---|
+| Admin | admin | Admin12345! |
+| Pengelola/Pemilik | pengelola | Pengelola123! |
+
+`DataContohSeeder` mengisi contoh budidaya, monitoring, panen, dan jadwal. Hapus dari `DatabaseSeeder` bila tidak diperlukan.
+
+## REST API
+
+Semua fitur juga tersedia sebagai REST API JSON di `/api` (lihat `routes/api.php`).
+
+1. `POST /api/login` dengan `{"username":"admin","password":"Admin12345!"}` → dapat `token`.
+2. Kirim header `Accept: application/json` dan `Authorization: Bearer {token}` di setiap request berikutnya.
+3. Endpoint publik (`/api/publik/...`) tidak butuh token.
+
+Koleksi Postman siap impor: `docs/Laras-Melon-API.postman_collection.json` (token otomatis tersimpan setelah request Login).
+Cek daftar route: `php artisan route:list --path=api`.
+
+## Pembagian tugas (Kelompok F)
+
+| Anggota | Fitur | Route |
+|---|---|---|
+| Fondasi bersama (di-push Anggota 1) | Database (migrasi, model, seeder), layout, CSS/JS, middleware role, NotifikasiService | `routes/web.php`, `routes/api.php` (pemuat) |
+| 1 | Manajemen User: login, kelola akun (admin), settings, konten publik | `routes/web/01-…`, `routes/api/01-…` |
+| 2 | Monitoring nutrisi (pH, PPM, suhu) + Dashboard | `routes/web/02-…`, `routes/api/02-…` |
+| 3 | Budidaya/Bibit + Panen + Laporan & Pendapatan | `routes/web/03-…`, `routes/api/03-…` |
+| 4 | Halaman Masyarakat + Pesan Masuk + Kalender/Jadwal + Notifikasi | `routes/web/04-…`, `routes/api/04-…` |
