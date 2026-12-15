@@ -97,3 +97,11 @@ th, td { padding: 8px; border-bottom: 1px solid var(--garis); text-align: left; 
     body { background: #fff; padding: 0; } .card { border: 0; padding: 0; }
     th, td { white-space: normal; border: 1px solid #999; }
 }
+
+/* Konfirmasi hapus tanpa JavaScript (komponen x-tombol-hapus) */
+.hapus { display: inline-block; position: relative; }
+.hapus > summary { list-style: none; cursor: pointer; display: inline-block; }
+.hapus > summary::-webkit-details-marker { display: none; }
+.hapus-kotak { margin-top: 6px; padding: 10px 12px; background: #fff; border: 1px solid var(--merah); border-radius: var(--radius); min-width: 190px; box-shadow: 0 6px 18px rgba(0,0,0,.12); }
+.hapus-kotak p { margin: 0 0 8px; font-size: .85rem; color: var(--teks); }
+.notice { background: var(--kuning-muda); border-left: 4px solid var(--melon); padding: 8px 12px; border-radius: 8px; }

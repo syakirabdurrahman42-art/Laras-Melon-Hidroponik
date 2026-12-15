@@ -51,6 +51,8 @@ class NotifikasiService
     /** Membuat pengingat untuk jadwal yang jatuh dalam N hari ke depan (N dari Settings). */
     public function cekJadwal(): void
     {
+        $this->cekTerlewat();
+
         $hari = (int) Pengaturan::nilai('hari_pengingat', 2);
 
         Jadwal::where('selesai', false)
@@ -64,6 +66,27 @@ class NotifikasiService
                         'judul' => 'Pengingat: '.$jadwal->jenis_kegiatan,
                         'pesan' => 'Jadwal '.$jadwal->jenis_kegiatan.' pada '.$jadwal->tanggal->translatedFormat('l, d F Y')
                             .($jadwal->jam ? ' pukul '.substr($jadwal->jam, 0, 5) : '').'. '.($jadwal->keterangan ?? ''),
+                    ]
+                );
+            });
+    }
+
+    /** Peringatan untuk jadwal yang tanggalnya sudah lewat tetapi belum ditandai selesai. */
+    private function cekTerlewat(): void
+    {
+        Jadwal::where('selesai', false)
+            ->whereDate('tanggal', '<', today())
+            ->get()
+            ->each(function (Jadwal $jadwal) {
+                // pengingat lama diganti peringatan terlewat
+                Notifikasi::where('sumber_key', 'jadwal-'.$jadwal->id)->delete();
+
+                Notifikasi::firstOrCreate(
+                    ['sumber_key' => 'terlewat-'.$jadwal->id],
+                    [
+                        'jenis' => 'jadwal',
+                        'judul' => 'Jadwal terlewat: '.$jadwal->jenis_kegiatan,
+                        'pesan' => 'Jadwal '.$jadwal->jenis_kegiatan.' tanggal '.$jadwal->tanggal->format('d-m-Y').' belum ditandai selesai.',
                     ]
                 );
             });
