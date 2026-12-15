@@ -42,8 +42,7 @@ a { color: var(--hijau); } p { margin: .4rem 0; }
 .row-between { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
 .actions { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; } .actions form { margin: 0; }
 .muted { color: var(--abu); } .small { font-size: .82rem; } .empty { color: var(--abu); text-align: center; padding: 14px; }
-.clamp { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
-.greeting { margin: 4px 0 12px; }
+.clamp { display: -webkit-box; -webkit-line-clamp: 2; line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }.greeting { margin: 4px 0 12px; }
 .mini { text-align: center; text-decoration: none; padding: 12px 6px; } .mini strong { display: block; font-size: 1.3rem; color: var(--hijau-tua); } .mini small { color: var(--abu); font-size: .72rem; }
 .tile { text-align: center; text-decoration: none; } .tile-icon { font-size: 1.8rem; display: block; } .tile small { display: block; }
 .stats { display: flex; gap: 18px; margin: 8px 0; } .stats small { display: block; color: var(--abu); font-size: .72rem; } .stats strong { font-size: 1.35rem; color: var(--hijau-tua); }
@@ -97,7 +96,6 @@ th, td { padding: 8px; border-bottom: 1px solid var(--garis); text-align: left; 
     body { background: #fff; padding: 0; } .card { border: 0; padding: 0; }
     th, td { white-space: normal; border: 1px solid #999; }
 }
-
 /* Konfirmasi hapus tanpa JavaScript (komponen x-tombol-hapus) */
 .hapus { display: inline-block; position: relative; }
 .hapus > summary { list-style: none; cursor: pointer; display: inline-block; }
