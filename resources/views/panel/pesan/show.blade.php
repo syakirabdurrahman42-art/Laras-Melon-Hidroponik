@@ -20,7 +20,7 @@
         @if ($item->status !== 'selesai')
             <form method="POST" action="{{ route('panel.pesan.selesai', $item) }}">@csrf @method('PATCH')<button class="btn btn-sm btn-light">✓ Tandai selesai</button></form>
         @endif
-        <form method="POST" action="{{ route('panel.pesan.destroy', $item) }}" data-confirm="Hapus pesan dari {{ $item->nama }}?">@csrf @method('DELETE')<button class="btn btn-sm btn-danger">Hapus</button></form>
+        <x-tombol-hapus :action="route('panel.pesan.destroy', $item)" :pesan="'Hapus pesan dari '.$item->nama.'?'" />
     </div>
 </section>
 <a class="link" href="{{ route('panel.pesan.index') }}">‹ Kembali ke Pesan Masuk</a>

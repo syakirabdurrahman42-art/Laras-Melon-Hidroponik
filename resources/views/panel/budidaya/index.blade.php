@@ -25,7 +25,7 @@
         <div class="actions">
             <a class="btn btn-sm btn-light" href="{{ route('panel.budidaya.show', $b) }}">Riwayat</a>
             <a class="btn btn-sm btn-light" href="{{ route('panel.budidaya.edit', $b) }}">Ubah</a>
-            <form method="POST" action="{{ route('panel.budidaya.destroy', $b) }}" data-confirm="Hapus data budidaya {{ $b->kode }}?">@csrf @method('DELETE')<button class="btn btn-sm btn-danger">Hapus</button></form>
+            <x-tombol-hapus :action="route('panel.budidaya.destroy', $b)" :pesan="'Hapus data budidaya '.$b->kode.'?'" />
         </div>
     </article>
 @empty

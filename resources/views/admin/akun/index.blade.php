@@ -16,7 +16,7 @@
         <div class="actions">
             <a class="btn btn-sm btn-light" href="{{ route('admin.akun.edit', $a) }}">Ubah</a>
             @unless ($a->is(auth()->user()))
-                <form method="POST" action="{{ route('admin.akun.destroy', $a) }}" data-confirm="Hapus akun {{ $a->name }}?">@csrf @method('DELETE')<button class="btn btn-sm btn-danger">Hapus</button></form>
+                <x-tombol-hapus :action="route('admin.akun.destroy', $a)" :pesan="'Hapus akun '.$a->name.'?'" />
             @endunless
         </div>
     </article>

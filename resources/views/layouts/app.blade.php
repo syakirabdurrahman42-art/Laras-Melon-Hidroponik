@@ -27,6 +27,5 @@
         @if (Route::has('publik.tentang'))<a href="{{ route('publik.tentang') }}" @if(request()->routeIs('publik.tentang')) aria-current="page" @endif><span aria-hidden="true">🌱</span>Tentang Kami</a>@endif
         @if (Route::has('publik.hubungi'))<a href="{{ route('publik.hubungi') }}" @if(request()->routeIs('publik.hubungi*')) aria-current="page" @endif><span aria-hidden="true">✉️</span>Hubungi</a>@endif
     </nav>
-    <script src="{{ asset('js/app.js') }}" defer></script>
 </body>
 </html>
