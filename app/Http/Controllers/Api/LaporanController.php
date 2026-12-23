@@ -10,8 +10,7 @@ use Illuminate\Support\Carbon;
 
 class LaporanController extends Controller
 {
-    /** GET /api/laporan?kategori=monitoring&dari=2026-12-01&sampai=2026-12-31 */
-    public function __invoke(LaporanRequest $request, LaporanService $laporan): JsonResponse
+        public function __invoke(LaporanRequest $request, LaporanService $laporan): JsonResponse
     {
         $kategori = $request->input('kategori', 'monitoring');
         $dari = Carbon::parse($request->input('dari', now()->startOfMonth()))->startOfDay();

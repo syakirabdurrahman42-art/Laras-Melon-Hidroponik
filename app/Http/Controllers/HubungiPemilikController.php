@@ -8,7 +8,6 @@ use App\Models\Pesan;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\View\View;
 
-/** Use case Masyarakat: Menghubungi Pemilik. Pesan masuk ke menu Pesan Masuk. */
 class HubungiPemilikController extends Controller
 {
     public function create(): View

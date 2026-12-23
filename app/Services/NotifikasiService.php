@@ -7,14 +7,9 @@ use App\Models\Monitoring;
 use App\Models\Notifikasi;
 use App\Models\Pengaturan;
 
-/**
- * Membuat notifikasi peringatan sesuai activity diagram "Melihat Notifikasi Peringatan":
- * 1) nilai monitoring di luar batas acuan, 2) jadwal kegiatan yang mendekat.
- */
 class NotifikasiService
 {
-    /** Dipanggil setelah data monitoring disimpan. Mengembalikan true jika nilai di luar batas acuan. */
-    public function cekMonitoring(Monitoring $monitoring): bool
+        public function cekMonitoring(Monitoring $monitoring): bool
     {
         $phMin = (float) Pengaturan::nilai('ph_min', 5.5);
         $phMax = (float) Pengaturan::nilai('ph_max', 6.5);
@@ -48,8 +43,7 @@ class NotifikasiService
         return (bool) $masalah;
     }
 
-    /** Membuat pengingat untuk jadwal yang jatuh dalam N hari ke depan (N dari Settings). */
-    public function cekJadwal(): void
+        public function cekJadwal(): void
     {
         $this->cekTerlewat();
 
@@ -71,8 +65,7 @@ class NotifikasiService
             });
     }
 
-    /** Peringatan untuk jadwal yang tanggalnya sudah lewat tetapi belum ditandai selesai. */
-    private function cekTerlewat(): void
+        private function cekTerlewat(): void
     {
         Jadwal::where('selesai', false)
             ->whereDate('tanggal', '<', today())

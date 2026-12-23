@@ -9,7 +9,6 @@ use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\View\View;
 
-/** Use case: Mengelola Data Budidaya (CRUD). */
 class BudidayaController extends Controller
 {
     public function index(Request $request): View

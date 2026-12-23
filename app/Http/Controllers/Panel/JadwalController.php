@@ -11,7 +11,6 @@ use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\View\View;
 
-/** Use case: Mengelola Kalender Penjadwalan (CRUD). */
 class JadwalController extends Controller
 {
     public function index(Request $request): View

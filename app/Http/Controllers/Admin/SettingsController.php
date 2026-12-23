@@ -8,7 +8,6 @@ use Illuminate\Http\RedirectResponse;
 use App\Http\Requests\PengaturanRequest;
 use Illuminate\View\View;
 
-/** Use case: Mengelola Settings (batas acuan monitoring & waktu pengingat jadwal). */
 class SettingsController extends Controller
 {
     public function edit(): View

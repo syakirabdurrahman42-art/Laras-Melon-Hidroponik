@@ -8,7 +8,6 @@ use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\View\View;
 
-/** Use case: Melihat dan Mengelola Pesan Masuk (dari fitur Hubungi Pemilik). */
 class PesanController extends Controller
 {
     public function index(Request $request): View

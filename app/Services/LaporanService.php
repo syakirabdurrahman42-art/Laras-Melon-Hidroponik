@@ -7,13 +7,11 @@ use App\Models\Monitoring;
 use App\Models\Panen;
 use Illuminate\Support\Carbon;
 
-/** Menyusun data laporan & riwayat (dipakai halaman web dan API). */
 class LaporanService
 {
     public const KATEGORI = ['monitoring' => 'Monitoring pH & PPM', 'budidaya' => 'Budidaya', 'panen' => 'Panen'];
 
-    /** @return array{0: array<int,string>, 1: array<int,array>} [kolom, baris] */
-    public function ambil(string $kategori, Carbon $dari, Carbon $sampai): array
+        public function ambil(string $kategori, Carbon $dari, Carbon $sampai): array
     {
         return match ($kategori) {
             'budidaya' => [

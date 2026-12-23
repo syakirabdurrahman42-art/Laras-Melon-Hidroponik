@@ -1,6 +1,5 @@
 <?php
 
-/* ANGGOTA 4 — API Publik (tanpa token), Jadwal, Notifikasi, Pesan */
 
 use App\Http\Controllers\Api\JadwalController;
 use App\Http\Controllers\Api\NotifikasiController;

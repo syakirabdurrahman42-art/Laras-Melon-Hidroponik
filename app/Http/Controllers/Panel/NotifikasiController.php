@@ -8,7 +8,6 @@ use App\Services\NotifikasiService;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\View\View;
 
-/** Use case: Melihat Notifikasi Peringatan. */
 class NotifikasiController extends Controller
 {
     public function index(NotifikasiService $service): View

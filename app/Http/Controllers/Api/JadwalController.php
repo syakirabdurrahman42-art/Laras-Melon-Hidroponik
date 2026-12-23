@@ -13,8 +13,7 @@ use Illuminate\Http\Request;
 
 class JadwalController extends Controller
 {
-    /** GET /api/jadwal?bulan=2026-12 */
-    public function index(Request $request)
+        public function index(Request $request)
     {
         $request->validate(['bulan' => ['nullable', 'date_format:Y-m']]);
         $bulan = $request->filled('bulan') ? Carbon::createFromFormat('Y-m', $request->bulan)->startOfMonth() : now()->startOfMonth();

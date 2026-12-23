@@ -10,8 +10,7 @@ class Pengaturan extends Model
 
     protected $fillable = ['kunci', 'nilai', 'label'];
 
-    /** Ambil nilai pengaturan berdasarkan kunci, contoh: Pengaturan::nilai('ph_min', 5.5) */
-    public static function nilai(string $kunci, mixed $default = null): mixed
+        public static function nilai(string $kunci, mixed $default = null): mixed
     {
         return static::where('kunci', $kunci)->value('nilai') ?? $default;
     }

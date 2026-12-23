@@ -1,7 +1,5 @@
 <?php
 
-/* ANGGOTA 4 — Halaman Masyarakat (Beranda, Tentang Kami, Hubungi Pemilik), Pesan Masuk (respons admin),
-   Kalender Penjadwalan, Notifikasi */
 
 use App\Http\Controllers\HubungiPemilikController;
 use App\Http\Controllers\Panel\JadwalController;

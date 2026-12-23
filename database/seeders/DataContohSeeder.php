@@ -10,7 +10,6 @@ use App\Models\User;
 use App\Services\NotifikasiService;
 use Illuminate\Database\Seeder;
 
-/** Data uji agar dashboard dan laporan langsung terisi. Boleh dihapus sebelum dipakai sungguhan. */
 class DataContohSeeder extends Seeder
 {
     public function run(): void

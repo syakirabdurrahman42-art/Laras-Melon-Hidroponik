@@ -8,7 +8,6 @@ use App\Services\LaporanService;
 use Illuminate\Support\Carbon;
 use Symfony\Component\HttpFoundation\StreamedResponse;
 
-/** Use case: Melihat Laporan Data dan Riwayat Data (filter + unduh). */
 class LaporanController extends Controller
 {
     public function index(LaporanRequest $request, LaporanService $laporan)
@@ -28,8 +27,7 @@ class LaporanController extends Controller
         ]);
     }
 
-    /** CSV dengan pemisah titik koma agar langsung terbuka rapi di Microsoft Excel (format Indonesia). */
-    private function unduhCsv(string $nama, array $kolom, array $baris): StreamedResponse
+        private function unduhCsv(string $nama, array $kolom, array $baris): StreamedResponse
     {
         return response()->streamDownload(function () use ($kolom, $baris) {
             $out = fopen('php://output', 'w');

@@ -9,7 +9,6 @@ use App\Models\KontenPublik;
 use App\Models\Pesan;
 use Illuminate\Http\JsonResponse;
 
-/** API Masyarakat (tanpa token): Dashboard Publik, Tentang Kami, Hubungi Pemilik. */
 class PublikController extends Controller
 {
     public function konten(): JsonResponse

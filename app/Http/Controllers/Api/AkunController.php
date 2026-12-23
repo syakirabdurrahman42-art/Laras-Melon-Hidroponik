@@ -9,7 +9,6 @@ use App\Models\User;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 
-/** API Admin: Mengelola Akun Pengguna + Mendaftar Akun Pengelola/Pemilik (POST). */
 class AkunController extends Controller
 {
     public function index()
