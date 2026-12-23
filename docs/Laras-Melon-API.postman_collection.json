@@ -2,7 +2,7 @@
   "info": {
     "name": "API Lara's Melon Hidroponik",
     "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
-    "description": "Jalankan 'Login Admin' dulu; token otomatis tersimpan di variabel {{token}}."
+    "description": "Jalankan lewat Run collection. Login Admin menyimpan {{token_admin}}, Login Pengelola menyimpan {{token_pengelola}}. Folder 1-6 memakai token pengelola, folder 7-8 memakai token admin. Data uji dibuat dengan kode acak dan dihapus di akhir."
   },
   "variable": [
     {
@@ -10,28 +10,52 @@
       "value": "http://127.0.0.1:8000/api"
     },
     {
-      "key": "token",
+      "key": "token_admin",
+      "value": ""
+    },
+    {
+      "key": "token_pengelola",
+      "value": ""
+    },
+    {
+      "key": "kode_budidaya",
       "value": ""
     },
     {
       "key": "budidaya_id",
-      "value": "1"
+      "value": ""
     },
     {
       "key": "monitoring_id",
-      "value": "1"
+      "value": ""
+    },
+    {
+      "key": "monitoring_id2",
+      "value": ""
     },
     {
       "key": "panen_id",
-      "value": "1"
+      "value": ""
     },
     {
       "key": "jadwal_id",
-      "value": "1"
+      "value": ""
+    },
+    {
+      "key": "pesan_id",
+      "value": ""
+    },
+    {
+      "key": "notifikasi_id",
+      "value": ""
     },
     {
       "key": "akun_id",
-      "value": "2"
+      "value": ""
+    },
+    {
+      "key": "akun_username",
+      "value": ""
     }
   ],
   "item": [
@@ -65,7 +89,18 @@
             "auth": {
               "type": "noauth"
             }
-          }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status 2xx', () => pm.expect(pm.response.code).to.be.within(200, 299));"
+                ]
+              }
+            }
+          ]
         },
         {
           "name": "Tentang Kami",
@@ -94,7 +129,18 @@
             "auth": {
               "type": "noauth"
             }
-          }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status 2xx', () => pm.expect(pm.response.code).to.be.within(200, 299));"
+                ]
+              }
+            }
+          ]
         },
         {
           "name": "Hubungi Pemilik (valid)",
@@ -134,7 +180,9 @@
               "script": {
                 "type": "text/javascript",
                 "exec": [
-                  "pm.test('Status 201', () => pm.response.to.have.status(201));"
+                  "pm.test('Status 201', () => pm.response.to.have.status(201));",
+                  "const j = pm.response.json(); const id = (j.data && j.data.id) || j.id;",
+                  "if (id) pm.collectionVariables.set('pesan_id', id);"
                 ]
               }
             }
@@ -227,8 +275,7 @@
                 "type": "text/javascript",
                 "exec": [
                   "pm.test('Status 200', () => pm.response.to.have.status(200));",
-                  "const j = pm.response.json();",
-                  "pm.collectionVariables.set('token', j.token);"
+                  "pm.collectionVariables.set('token_admin', pm.response.json().token);"
                 ]
               }
             }
@@ -272,8 +319,7 @@
                 "type": "text/javascript",
                 "exec": [
                   "pm.test('Status 200', () => pm.response.to.have.status(200));",
-                  "const j = pm.response.json();",
-                  "pm.collectionVariables.set('token', j.token);"
+                  "pm.collectionVariables.set('token_pengelola', pm.response.json().token);"
                 ]
               }
             }
@@ -350,12 +396,23 @@
               "bearer": [
                 {
                   "key": "token",
-                  "value": "{{token}}",
+                  "value": "{{token_pengelola}}",
                   "type": "string"
                 }
               ]
             }
-          }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status 2xx', () => pm.expect(pm.response.code).to.be.within(200, 299));"
+                ]
+              }
+            }
+          ]
         },
         {
           "name": "Dashboard Pengelola",
@@ -385,12 +442,23 @@
               "bearer": [
                 {
                   "key": "token",
-                  "value": "{{token}}",
+                  "value": "{{token_pengelola}}",
                   "type": "string"
                 }
               ]
             }
-          }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status 2xx', () => pm.expect(pm.response.code).to.be.within(200, 299));"
+                ]
+              }
+            }
+          ]
         }
       ]
     },
@@ -425,12 +493,23 @@
               "bearer": [
                 {
                   "key": "token",
-                  "value": "{{token}}",
+                  "value": "{{token_pengelola}}",
                   "type": "string"
                 }
               ]
             }
-          }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status 2xx', () => pm.expect(pm.response.code).to.be.within(200, 299));"
+                ]
+              }
+            }
+          ]
         },
         {
           "name": "Tambah",
@@ -457,20 +536,29 @@
             },
             "body": {
               "mode": "raw",
-              "raw": "{\n  \"kode\": \"BDY-2026-03\",\n  \"varietas\": \"Golden Aroma\",\n  \"tanggal_semai\": \"2026-12-01\",\n  \"jumlah_bibit\": 150,\n  \"bibit_lolos_seleksi\": 140,\n  \"tanggal_tanam\": \"2026-12-12\",\n  \"tahap\": \"vegetatif\",\n  \"perkembangan\": \"Daun tumbuh baik\"\n}"
+              "raw": "{\n  \"kode\": \"{{kode_budidaya}}\",\n  \"varietas\": \"Golden Aroma\",\n  \"tanggal_semai\": \"2026-11-01\",\n  \"jumlah_bibit\": 150,\n  \"bibit_lolos_seleksi\": 140,\n  \"tanggal_tanam\": \"2026-11-12\",\n  \"tahap\": \"vegetatif\",\n  \"perkembangan\": \"Daun tumbuh baik\"\n}"
             },
             "auth": {
               "type": "bearer",
               "bearer": [
                 {
                   "key": "token",
-                  "value": "{{token}}",
+                  "value": "{{token_pengelola}}",
                   "type": "string"
                 }
               ]
             }
           },
           "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.collectionVariables.set('kode_budidaya', 'UJI-' + Date.now());"
+                ]
+              }
+            },
             {
               "listen": "test",
               "script": {
@@ -512,12 +600,23 @@
               "bearer": [
                 {
                   "key": "token",
-                  "value": "{{token}}",
+                  "value": "{{token_pengelola}}",
                   "type": "string"
                 }
               ]
             }
-          }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status 2xx', () => pm.expect(pm.response.code).to.be.within(200, 299));"
+                ]
+              }
+            }
+          ]
         },
         {
           "name": "Ubah",
@@ -545,55 +644,30 @@
             },
             "body": {
               "mode": "raw",
-              "raw": "{\n  \"kode\": \"BDY-2026-03\",\n  \"varietas\": \"Golden Aroma\",\n  \"tanggal_semai\": \"2026-12-01\",\n  \"jumlah_bibit\": 150,\n  \"bibit_lolos_seleksi\": 138,\n  \"tanggal_tanam\": \"2026-12-12\",\n  \"tahap\": \"pembungaan\"\n}"
+              "raw": "{\n  \"kode\": \"{{kode_budidaya}}\",\n  \"varietas\": \"Golden Aroma\",\n  \"tanggal_semai\": \"2026-11-01\",\n  \"jumlah_bibit\": 150,\n  \"bibit_lolos_seleksi\": 138,\n  \"tanggal_tanam\": \"2026-11-12\",\n  \"tahap\": \"pembungaan\"\n}"
             },
             "auth": {
               "type": "bearer",
               "bearer": [
                 {
                   "key": "token",
-                  "value": "{{token}}",
+                  "value": "{{token_pengelola}}",
                   "type": "string"
                 }
               ]
             }
-          }
-        },
-        {
-          "name": "Hapus",
-          "request": {
-            "method": "DELETE",
-            "header": [
-              {
-                "key": "Accept",
-                "value": "application/json"
-              },
-              {
-                "key": "Content-Type",
-                "value": "application/json"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status 2xx', () => pm.expect(pm.response.code).to.be.within(200, 299));"
+                ]
               }
-            ],
-            "url": {
-              "raw": "{{base_url}}/budidaya/{{budidaya_id}}",
-              "host": [
-                "{{base_url}}"
-              ],
-              "path": [
-                "budidaya",
-                "{{budidaya_id}}"
-              ]
-            },
-            "auth": {
-              "type": "bearer",
-              "bearer": [
-                {
-                  "key": "token",
-                  "value": "{{token}}",
-                  "type": "string"
-                }
-              ]
             }
-          }
+          ]
         }
       ]
     },
@@ -634,12 +708,23 @@
               "bearer": [
                 {
                   "key": "token",
-                  "value": "{{token}}",
+                  "value": "{{token_pengelola}}",
                   "type": "string"
                 }
               ]
             }
-          }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status 2xx', () => pm.expect(pm.response.code).to.be.within(200, 299));"
+                ]
+              }
+            }
+          ]
         },
         {
           "name": "Tambah (normal)",
@@ -666,14 +751,14 @@
             },
             "body": {
               "mode": "raw",
-              "raw": "{\n  \"budidaya_id\": 1,\n  \"waktu_ukur\": \"2026-12-03 07:00\",\n  \"ph\": 6.1,\n  \"ppm\": 1250,\n  \"catatan\": \"Pagi\"\n}"
+              "raw": "{\n  \"budidaya_id\": {{budidaya_id}},\n  \"waktu_ukur\": \"2026-12-03 07:00\",\n  \"ph\": 6.1,\n  \"ppm\": 1250,\n  \"catatan\": \"Pagi\"\n}"
             },
             "auth": {
               "type": "bearer",
               "bearer": [
                 {
                   "key": "token",
-                  "value": "{{token}}",
+                  "value": "{{token_pengelola}}",
                   "type": "string"
                 }
               ]
@@ -717,19 +802,32 @@
             },
             "body": {
               "mode": "raw",
-              "raw": "{\n  \"budidaya_id\": 1,\n  \"waktu_ukur\": \"2026-12-03 16:00\",\n  \"ph\": 7.2,\n  \"ppm\": 2100\n}"
+              "raw": "{\n  \"budidaya_id\": {{budidaya_id}},\n  \"waktu_ukur\": \"2026-12-03 16:00\",\n  \"ph\": 7.2,\n  \"ppm\": 2100\n}"
             },
             "auth": {
               "type": "bearer",
               "bearer": [
                 {
                   "key": "token",
-                  "value": "{{token}}",
+                  "value": "{{token_pengelola}}",
                   "type": "string"
                 }
               ]
             }
-          }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status 201', () => pm.response.to.have.status(201));",
+                  "const j = pm.response.json(); const id = (j.data && j.data.id) || j.id;",
+                  "if (id) pm.collectionVariables.set('monitoring_id2', id);"
+                ]
+              }
+            }
+          ]
         },
         {
           "name": "Ubah",
@@ -757,19 +855,30 @@
             },
             "body": {
               "mode": "raw",
-              "raw": "{\n  \"budidaya_id\": 1,\n  \"waktu_ukur\": \"2026-12-03 07:00\",\n  \"ph\": 6.0,\n  \"ppm\": 1200\n}"
+              "raw": "{\n  \"budidaya_id\": {{budidaya_id}},\n  \"waktu_ukur\": \"2026-12-03 07:00\",\n  \"ph\": 6.0,\n  \"ppm\": 1200\n}"
             },
             "auth": {
               "type": "bearer",
               "bearer": [
                 {
                   "key": "token",
-                  "value": "{{token}}",
+                  "value": "{{token_pengelola}}",
                   "type": "string"
                 }
               ]
             }
-          }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status 2xx', () => pm.expect(pm.response.code).to.be.within(200, 299));"
+                ]
+              }
+            }
+          ]
         },
         {
           "name": "Hapus",
@@ -800,12 +909,23 @@
               "bearer": [
                 {
                   "key": "token",
-                  "value": "{{token}}",
+                  "value": "{{token_pengelola}}",
                   "type": "string"
                 }
               ]
             }
-          }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status 2xx', () => pm.expect(pm.response.code).to.be.within(200, 299));"
+                ]
+              }
+            }
+          ]
         }
       ]
     },
@@ -840,12 +960,23 @@
               "bearer": [
                 {
                   "key": "token",
-                  "value": "{{token}}",
+                  "value": "{{token_pengelola}}",
                   "type": "string"
                 }
               ]
             }
-          }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status 2xx', () => pm.expect(pm.response.code).to.be.within(200, 299));"
+                ]
+              }
+            }
+          ]
         },
         {
           "name": "Tambah",
@@ -872,14 +1003,14 @@
             },
             "body": {
               "mode": "raw",
-              "raw": "{\n  \"budidaya_id\": 1,\n  \"tanggal_panen\": \"2026-12-02\",\n  \"jumlah_buah\": 80,\n  \"berat_total_kg\": 112.5,\n  \"kualitas\": \"A\",\n  \"brix\": 17.2,\n  \"keterangan\": \"Panen tahap 2\"\n}"
+              "raw": "{\n  \"budidaya_id\": {{budidaya_id}},\n  \"tanggal_panen\": \"2026-12-02\",\n  \"jumlah_buah\": 80,\n  \"berat_total_kg\": 112.5,\n  \"kualitas\": \"A\",\n  \"brix\": 17.2,\n  \"keterangan\": \"Panen tahap 2\"\n}"
             },
             "auth": {
               "type": "bearer",
               "bearer": [
                 {
                   "key": "token",
-                  "value": "{{token}}",
+                  "value": "{{token_pengelola}}",
                   "type": "string"
                 }
               ]
@@ -924,19 +1055,30 @@
             },
             "body": {
               "mode": "raw",
-              "raw": "{\n  \"budidaya_id\": 1,\n  \"tanggal_panen\": \"2026-12-02\",\n  \"jumlah_buah\": 82,\n  \"berat_total_kg\": 115,\n  \"kualitas\": \"A\"\n}"
+              "raw": "{\n  \"budidaya_id\": {{budidaya_id}},\n  \"tanggal_panen\": \"2026-12-02\",\n  \"jumlah_buah\": 82,\n  \"berat_total_kg\": 115,\n  \"kualitas\": \"A\"\n}"
             },
             "auth": {
               "type": "bearer",
               "bearer": [
                 {
                   "key": "token",
-                  "value": "{{token}}",
+                  "value": "{{token_pengelola}}",
                   "type": "string"
                 }
               ]
             }
-          }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status 2xx', () => pm.expect(pm.response.code).to.be.within(200, 299));"
+                ]
+              }
+            }
+          ]
         },
         {
           "name": "Hapus",
@@ -967,12 +1109,23 @@
               "bearer": [
                 {
                   "key": "token",
-                  "value": "{{token}}",
+                  "value": "{{token_pengelola}}",
                   "type": "string"
                 }
               ]
             }
-          }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status 2xx', () => pm.expect(pm.response.code).to.be.within(200, 299));"
+                ]
+              }
+            }
+          ]
         }
       ]
     },
@@ -1013,12 +1166,23 @@
               "bearer": [
                 {
                   "key": "token",
-                  "value": "{{token}}",
+                  "value": "{{token_pengelola}}",
                   "type": "string"
                 }
               ]
             }
-          }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status 2xx', () => pm.expect(pm.response.code).to.be.within(200, 299));"
+                ]
+              }
+            }
+          ]
         },
         {
           "name": "Tambah",
@@ -1052,7 +1216,7 @@
               "bearer": [
                 {
                   "key": "token",
-                  "value": "{{token}}",
+                  "value": "{{token_pengelola}}",
                   "type": "string"
                 }
               ]
@@ -1104,12 +1268,23 @@
               "bearer": [
                 {
                   "key": "token",
-                  "value": "{{token}}",
+                  "value": "{{token_pengelola}}",
                   "type": "string"
                 }
               ]
             }
-          }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status 2xx', () => pm.expect(pm.response.code).to.be.within(200, 299));"
+                ]
+              }
+            }
+          ]
         },
         {
           "name": "Tandai selesai",
@@ -1141,12 +1316,23 @@
               "bearer": [
                 {
                   "key": "token",
-                  "value": "{{token}}",
+                  "value": "{{token_pengelola}}",
                   "type": "string"
                 }
               ]
             }
-          }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status 2xx', () => pm.expect(pm.response.code).to.be.within(200, 299));"
+                ]
+              }
+            }
+          ]
         },
         {
           "name": "Hapus",
@@ -1177,12 +1363,23 @@
               "bearer": [
                 {
                   "key": "token",
-                  "value": "{{token}}",
+                  "value": "{{token_pengelola}}",
                   "type": "string"
                 }
               ]
             }
-          }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status 2xx', () => pm.expect(pm.response.code).to.be.within(200, 299));"
+                ]
+              }
+            }
+          ]
         }
       ]
     },
@@ -1223,12 +1420,26 @@
               "bearer": [
                 {
                   "key": "token",
-                  "value": "{{token}}",
+                  "value": "{{token_pengelola}}",
                   "type": "string"
                 }
               ]
             }
-          }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status 2xx', () => pm.expect(pm.response.code).to.be.within(200, 299));",
+                  "const j = pm.response.json();",
+                  "const list = Array.isArray(j) ? j : Array.isArray(j.data) ? j.data : (j.data && Array.isArray(j.data.data)) ? j.data.data : [];",
+                  "pm.collectionVariables.set('notifikasi_id', list.length ? list[0].id : '');"
+                ]
+              }
+            }
+          ]
         },
         {
           "name": "Tandai notifikasi dibaca",
@@ -1245,13 +1456,13 @@
               }
             ],
             "url": {
-              "raw": "{{base_url}}/notifikasi/1/baca",
+              "raw": "{{base_url}}/notifikasi/{{notifikasi_id}}/baca",
               "host": [
                 "{{base_url}}"
               ],
               "path": [
                 "notifikasi",
-                "1",
+                "{{notifikasi_id}}",
                 "baca"
               ]
             },
@@ -1260,12 +1471,32 @@
               "bearer": [
                 {
                   "key": "token",
-                  "value": "{{token}}",
+                  "value": "{{token_pengelola}}",
                   "type": "string"
                 }
               ]
             }
-          }
+          },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (!pm.collectionVariables.get('notifikasi_id')) pm.execution.skipRequest();"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status 2xx', () => pm.expect(pm.response.code).to.be.within(200, 299));"
+                ]
+              }
+            }
+          ]
         },
         {
           "name": "Laporan monitoring",
@@ -1309,12 +1540,23 @@
               "bearer": [
                 {
                   "key": "token",
-                  "value": "{{token}}",
+                  "value": "{{token_pengelola}}",
                   "type": "string"
                 }
               ]
             }
-          }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status 2xx', () => pm.expect(pm.response.code).to.be.within(200, 299));"
+                ]
+              }
+            }
+          ]
         },
         {
           "name": "Daftar pesan",
@@ -1344,12 +1586,26 @@
               "bearer": [
                 {
                   "key": "token",
-                  "value": "{{token}}",
+                  "value": "{{token_pengelola}}",
                   "type": "string"
                 }
               ]
             }
-          }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status 2xx', () => pm.expect(pm.response.code).to.be.within(200, 299));",
+                  "const j = pm.response.json();",
+                  "const list = Array.isArray(j) ? j : Array.isArray(j.data) ? j.data : (j.data && Array.isArray(j.data.data)) ? j.data.data : [];",
+                  "if (!pm.collectionVariables.get('pesan_id') && list.length) pm.collectionVariables.set('pesan_id', list[0].id);"
+                ]
+              }
+            }
+          ]
         },
         {
           "name": "Detail pesan",
@@ -1366,13 +1622,13 @@
               }
             ],
             "url": {
-              "raw": "{{base_url}}/pesan/1",
+              "raw": "{{base_url}}/pesan/{{pesan_id}}",
               "host": [
                 "{{base_url}}"
               ],
               "path": [
                 "pesan",
-                "1"
+                "{{pesan_id}}"
               ]
             },
             "auth": {
@@ -1380,12 +1636,23 @@
               "bearer": [
                 {
                   "key": "token",
-                  "value": "{{token}}",
+                  "value": "{{token_pengelola}}",
                   "type": "string"
                 }
               ]
             }
-          }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status 2xx', () => pm.expect(pm.response.code).to.be.within(200, 299));"
+                ]
+              }
+            }
+          ]
         },
         {
           "name": "Tandai pesan selesai",
@@ -1402,13 +1669,13 @@
               }
             ],
             "url": {
-              "raw": "{{base_url}}/pesan/1/selesai",
+              "raw": "{{base_url}}/pesan/{{pesan_id}}/selesai",
               "host": [
                 "{{base_url}}"
               ],
               "path": [
                 "pesan",
-                "1",
+                "{{pesan_id}}",
                 "selesai"
               ]
             },
@@ -1417,12 +1684,23 @@
               "bearer": [
                 {
                   "key": "token",
-                  "value": "{{token}}",
+                  "value": "{{token_pengelola}}",
                   "type": "string"
                 }
               ]
             }
-          }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status 2xx', () => pm.expect(pm.response.code).to.be.within(200, 299));"
+                ]
+              }
+            }
+          ]
         },
         {
           "name": "Hapus pesan",
@@ -1439,13 +1717,13 @@
               }
             ],
             "url": {
-              "raw": "{{base_url}}/pesan/1",
+              "raw": "{{base_url}}/pesan/{{pesan_id}}",
               "host": [
                 "{{base_url}}"
               ],
               "path": [
                 "pesan",
-                "1"
+                "{{pesan_id}}"
               ]
             },
             "auth": {
@@ -1453,12 +1731,23 @@
               "bearer": [
                 {
                   "key": "token",
-                  "value": "{{token}}",
+                  "value": "{{token_pengelola}}",
                   "type": "string"
                 }
               ]
             }
-          }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status 2xx', () => pm.expect(pm.response.code).to.be.within(200, 299));"
+                ]
+              }
+            }
+          ]
         }
       ]
     },
@@ -1493,12 +1782,23 @@
               "bearer": [
                 {
                   "key": "token",
-                  "value": "{{token}}",
+                  "value": "{{token_admin}}",
                   "type": "string"
                 }
               ]
             }
-          }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status 2xx', () => pm.expect(pm.response.code).to.be.within(200, 299));"
+                ]
+              }
+            }
+          ]
         },
         {
           "name": "Daftarkan akun pengelola",
@@ -1525,20 +1825,29 @@
             },
             "body": {
               "mode": "raw",
-              "raw": "{\n  \"name\": \"Pengelola Baru\",\n  \"username\": \"pengelola2\",\n  \"email\": \"pengelola2@larasmelon.test\",\n  \"phone\": \"081200000000\",\n  \"role\": \"pengelola\",\n  \"password\": \"Rahasia123!\",\n  \"password_confirmation\": \"Rahasia123!\"\n}"
+              "raw": "{\n  \"name\": \"Pengelola Baru\",\n  \"username\": \"{{akun_username}}\",\n  \"email\": \"{{akun_username}}@larasmelon.test\",\n  \"phone\": \"081200000000\",\n  \"role\": \"pengelola\",\n  \"password\": \"Rahasia123!\",\n  \"password_confirmation\": \"Rahasia123!\"\n}"
             },
             "auth": {
               "type": "bearer",
               "bearer": [
                 {
                   "key": "token",
-                  "value": "{{token}}",
+                  "value": "{{token_admin}}",
                   "type": "string"
                 }
               ]
             }
           },
           "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.collectionVariables.set('akun_username', 'uji' + Date.now());"
+                ]
+              }
+            },
             {
               "listen": "test",
               "script": {
@@ -1577,19 +1886,30 @@
             },
             "body": {
               "mode": "raw",
-              "raw": "{\n  \"name\": \"Pengelola Baru\",\n  \"username\": \"pengelola2\",\n  \"email\": \"pengelola2@larasmelon.test\",\n  \"role\": \"pengelola\",\n  \"is_active\": true\n}"
+              "raw": "{\n  \"name\": \"Pengelola Baru\",\n  \"username\": \"{{akun_username}}\",\n  \"email\": \"{{akun_username}}@larasmelon.test\",\n  \"role\": \"pengelola\",\n  \"is_active\": true\n}"
             },
             "auth": {
               "type": "bearer",
               "bearer": [
                 {
                   "key": "token",
-                  "value": "{{token}}",
+                  "value": "{{token_admin}}",
                   "type": "string"
                 }
               ]
             }
-          }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status 2xx', () => pm.expect(pm.response.code).to.be.within(200, 299));"
+                ]
+              }
+            }
+          ]
         },
         {
           "name": "Hapus akun",
@@ -1620,12 +1940,23 @@
               "bearer": [
                 {
                   "key": "token",
-                  "value": "{{token}}",
+                  "value": "{{token_admin}}",
                   "type": "string"
                 }
               ]
             }
-          }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status 2xx', () => pm.expect(pm.response.code).to.be.within(200, 299));"
+                ]
+              }
+            }
+          ]
         },
         {
           "name": "Lihat pengaturan",
@@ -1655,12 +1986,23 @@
               "bearer": [
                 {
                   "key": "token",
-                  "value": "{{token}}",
+                  "value": "{{token_admin}}",
                   "type": "string"
                 }
               ]
             }
-          }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status 2xx', () => pm.expect(pm.response.code).to.be.within(200, 299));"
+                ]
+              }
+            }
+          ]
         },
         {
           "name": "Ubah pengaturan",
@@ -1694,12 +2036,23 @@
               "bearer": [
                 {
                   "key": "token",
-                  "value": "{{token}}",
+                  "value": "{{token_admin}}",
                   "type": "string"
                 }
               ]
             }
-          }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status 2xx', () => pm.expect(pm.response.code).to.be.within(200, 299));"
+                ]
+              }
+            }
+          ]
         },
         {
           "name": "Daftar konten publik",
@@ -1729,12 +2082,23 @@
               "bearer": [
                 {
                   "key": "token",
-                  "value": "{{token}}",
+                  "value": "{{token_admin}}",
                   "type": "string"
                 }
               ]
             }
-          }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status 2xx', () => pm.expect(pm.response.code).to.be.within(200, 299));"
+                ]
+              }
+            }
+          ]
         },
         {
           "name": "Ubah konten visi",
@@ -1769,12 +2133,122 @@
               "bearer": [
                 {
                   "key": "token",
-                  "value": "{{token}}",
+                  "value": "{{token_admin}}",
                   "type": "string"
                 }
               ]
             }
-          }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status 2xx', () => pm.expect(pm.response.code).to.be.within(200, 299));"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "8. Bersih-bersih",
+      "item": [
+        {
+          "name": "Hapus monitoring di luar acuan",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/monitoring/{{monitoring_id2}}",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "monitoring",
+                "{{monitoring_id2}}"
+              ]
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token_pengelola}}",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status 2xx', () => pm.expect(pm.response.code).to.be.within(200, 299));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Hapus budidaya uji",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/budidaya/{{budidaya_id}}",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "budidaya",
+                "{{budidaya_id}}"
+              ]
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token_pengelola}}",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status 2xx', () => pm.expect(pm.response.code).to.be.within(200, 299));"
+                ]
+              }
+            }
+          ]
         },
         {
           "name": "Logout (cabut token)",
@@ -1804,12 +2278,23 @@
               "bearer": [
                 {
                   "key": "token",
-                  "value": "{{token}}",
+                  "value": "{{token_admin}}",
                   "type": "string"
                 }
               ]
             }
-          }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status 2xx', () => pm.expect(pm.response.code).to.be.within(200, 299));"
+                ]
+              }
+            }
+          ]
         }
       ]
     }
