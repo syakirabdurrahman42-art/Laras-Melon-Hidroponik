@@ -10,7 +10,6 @@ use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\View\View;
 
-/** Use case: Mengelola Data Panen (CRUD). */
 class PanenController extends Controller
 {
     public function index(Request $request): View

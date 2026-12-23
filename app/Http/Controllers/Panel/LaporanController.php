@@ -8,7 +8,7 @@ use App\Services\LaporanService;
 use Illuminate\Support\Carbon;
 use Symfony\Component\HttpFoundation\StreamedResponse;
 
-/** Use case: Melihat Laporan Data dan Riwayat Data (filter + unduh). */
+
 class LaporanController extends Controller
 {
     public function index(LaporanRequest $request, LaporanService $laporan)
